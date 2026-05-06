@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>600 ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: 'Cairo', sans-serif;
+    background: radial-gradient(circle at top, #ff4d6d, #c9184a);
+    overflow: hidden;
+    color: white;
+}
+
+/* شاشة البداية */
+#startScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    backdrop-filter: blur(8px);
+}
+
+.startBtn {
+    padding: 16px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #c9184a;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.startBtn:hover {
+    transform: scale(1.08);
+}
+
+/* المحتوى */
+.container {
+    display: none;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+/* العنوان */
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    animation: fadeIn 1s ease;
+}
+
+/* العداد */
+.counter {
+    font-size: 110px;
+    font-weight: bold;
+    margin: 20px 0;
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+    animation: pop 1.5s infinite alternate;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(-20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* النصوص */
+.message, .secret {
+    max-width: 600px;
+    line-height: 1.9;
+    font-size: 18px;
+    opacity: 0;
+    transition: 1s ease;
+    margin-top: 20px;
+}
+
+/* الأزرار */
+.action {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #c9184a;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action:hover {
+    transform: scale(1.05);
+}
+
+/* القلوب */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: float 5s linear forwards;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+    <button class="startBtn" onclick="start()">ابدأ الرسالة 💌</button>
+</div>
+
+<div class="container" id="main">
+    <h1>❤️  600 Days Syf - Yuri ❤️</h1>
+
+    <div class="counter" id="counter">0</div>
+
+    <button class="action" onclick="showMessage()">افتح الرسالة 💕</button>
+    <button class="action" onclick="showSecret()" id="secretBtn" style="display:none;">السر ❤️</button>
+
+    <div class="message" id="msg">
+        من أول لحظة دخلتي حياتي وأنا عرفت إنك مو شخص عادي…<br><br>
+        كل يوم معك كان أجمل من اللي قبله 💕<br><br>
+        الـ 600 مو رقم… هذا عمر كامل من السعادة ❤️
+    </div>
+
+    <div class="secret" id="secret">
+        أحبك بطريقة ما تنوصف…<br><br>
+        ولو رجع الزمن، باختارك نفس الاختيار بدون تفكير 💍❤️
+    </div>
+</div>
+
+<script>
+function start(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("main").style.display="flex";
+    startCounter();
+}
+
+function startCounter(){
+    let end = 600;
+    let startTime = null;
+    let duration = 2500;
+
+    function animate(t){
+        if(!startTime) startTime = t;
+        let progress = t - startTime;
+        let value = Math.min(end, Math.floor((progress/duration)*end));
+        document.getElementById("counter").innerText = value;
+        if(value < end) requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+}
+
+function showMessage(){
+    document.getElementById("msg").style.opacity=1;
+    document.getElementById("secretBtn").style.display="inline-block";
+}
+
+function showSecret(){
+    document.getElementById("secret").style.opacity=1;
+    for(let i=0;i<30;i++) createHeart();
+}
+
+function createHeart(){
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
